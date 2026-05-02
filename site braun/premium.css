@@ -1,0 +1,594 @@
+/* ════════════════════════════════════════════════════════════
+   Braun Construction Home — Premium Animation Layer
+   Adds on top of existing styles. No overwrites, safe to add.
+   ════════════════════════════════════════════════════════════ */
+
+/* ─── Editorial serif accent font ─── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&display=swap');
+
+/* ════════════════════════════════════════════════════════════
+   HERO LOGO BLEND + PAGE FLUIDITY
+   ════════════════════════════════════════════════════════════ */
+
+/* ─── Hero bg: extra height for parallax travel room ─── */
+.hero-bg {
+  top: -18% !important;
+  bottom: -18% !important;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* ─── Dark atmospheric vignette behind logo ─── */
+.hero-logo-col {
+  position: relative;
+}
+.hero-logo-col::after {
+  content: '';
+  position: absolute;
+  inset: -70%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 5, 0, 0.52) 0%,
+    rgba(10, 5, 0, 0.22) 48%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+/* Gold atmospheric glow layer */
+.hero-logo-col::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(201, 167, 75, 0.11) 0%,
+    rgba(201, 167, 75, 0.04) 42%,
+    transparent 68%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─── Logo wrap: radial mask fades rectangular edge ─── */
+.hero-logo-wrap {
+  position: relative;
+  z-index: 2;
+  mask-image: radial-gradient(
+    ellipse 84% 68% at 50% 42%,
+    black       16%,
+    rgba(0,0,0,0.92) 38%,
+    rgba(0,0,0,0.52) 62%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 84% 68% at 50% 42%,
+    black       16%,
+    rgba(0,0,0,0.92) 38%,
+    rgba(0,0,0,0.52) 62%,
+    transparent 100%
+  );
+}
+
+/* ─── Hero content: GPU layer for parallax ─── */
+.hero-content {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+.hero-logo-wrap {
+  will-change: transform;
+}
+
+/* ─── Overlay: slightly darker right side to unify logo area ─── */
+.hero-overlay {
+  background: linear-gradient(
+    110deg,
+    var(--dark, #0c0700)  36%,
+    rgba(12, 7, 0, 0.68)  62%,
+    rgba(12, 7, 0, 0.28) 100%
+  ) !important;
+}
+
+/* ─── Smoother section transitions: shadow bridges ─── */
+#trust {
+  position: relative;
+  box-shadow: 0 -8px 40px rgba(0,0,0,0.18);
+}
+#services {
+  box-shadow: 0 -6px 32px rgba(0,0,0,0.06);
+}
+#about {
+  box-shadow: 0 -10px 48px rgba(0,0,0,0.25);
+}
+#portfolio {
+  position: relative;
+}
+#testimonials {
+  box-shadow: 0 -10px 48px rgba(0,0,0,0.3);
+}
+
+/* ─── Fluid section top fade for dark → light transitions ─── */
+#services::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(255,247,238,0.6), transparent);
+  pointer-events: none;
+}
+#portfolio::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+  pointer-events: none;
+}
+
+/* ─── Scroll Progress Bar ─── */
+#px-progress {
+  position: fixed; top: 0; left: 0;
+  height: 2px; width: 0%;
+  background: linear-gradient(90deg, #a07830, #C9A74B 55%, #e8c97a);
+  z-index: 9999; pointer-events: none;
+  transition: width 80ms linear;
+}
+
+/* ─── Navbar: glassmorphism when scrolled ─── */
+#navbar.scrolled {
+  background: rgba(12, 7, 0, 0.86) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+}
+
+/* ─── Button Gold: shimmer sweep on hover ─── */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+}
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -130%;
+  width: 55%; height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  z-index: 1;
+}
+.btn-gold:hover::before {
+  animation: px-shimmer 0.55s ease forwards;
+}
+@keyframes px-shimmer {
+  to { left: 165%; }
+}
+
+/* ─── Hero: entrance animations on page load ─── */
+@keyframes px-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes px-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.hero-tag      { animation: px-fade-up 0.6s 0.15s cubic-bezier(0.16,1,0.3,1) both; }
+.hero-h1       { animation: px-fade-up 0.75s 0.35s cubic-bezier(0.16,1,0.3,1) both; }
+.hero-sub      { animation: px-fade-up 0.65s 0.58s cubic-bezier(0.16,1,0.3,1) both; }
+.hero-btns     { animation: px-fade-up 0.6s 0.78s cubic-bezier(0.16,1,0.3,1) both; }
+.hero-badge    { animation: px-fade-up 0.6s 1.0s  cubic-bezier(0.16,1,0.3,1) both; }
+.hero-logo-wrap {
+  animation: px-fade-up 0.85s 0.45s cubic-bezier(0.16,1,0.3,1) both;
+  filter: drop-shadow(0 12px 40px rgba(0,0,0,0.85))
+          drop-shadow(0 0 60px rgba(201,167,75,0.15));
+}
+.hero-scroll   { animation: px-fade-in 0.8s 1.3s ease both; }
+
+/* ─── Page-hero (services / portfolio / contact pages) ─── */
+.page-hero-tag  { animation: px-fade-up 0.6s 0.1s cubic-bezier(0.16,1,0.3,1) both; }
+.page-hero-h1   { animation: px-fade-up 0.7s 0.3s cubic-bezier(0.16,1,0.3,1) both; }
+.page-hero-sub  { animation: px-fade-up 0.6s 0.5s cubic-bezier(0.16,1,0.3,1) both; }
+.page-hero-btn  { animation: px-fade-up 0.6s 0.7s cubic-bezier(0.16,1,0.3,1) both; }
+
+/* ─── Gold divider: draw from origin ─── */
+.divider {
+  transform-origin: left;
+  transform: scaleX(0) !important;
+  transition: transform 0.75s cubic-bezier(0.16,1,0.3,1) !important;
+}
+.divider.center { transform-origin: center; }
+.divider.px-drawn { transform: scaleX(1) !important; }
+
+/* ─── Trust bar: stagger (JS adds .px-stagger) ─── */
+.trust-inner.px-stagger .trust-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.trust-inner.px-stagger .trust-item:nth-child(1) { transition-delay: 0.00s; }
+.trust-inner.px-stagger .trust-item:nth-child(2) { transition-delay: 0.10s; }
+.trust-inner.px-stagger .trust-item:nth-child(3) { transition-delay: 0.20s; }
+.trust-inner.px-stagger .trust-item:nth-child(4) { transition-delay: 0.30s; }
+.trust-inner.px-stagger.px-visible .trust-item {
+  opacity: 1; transform: none;
+}
+
+/* Trust number: tabular so counters don't jump layout */
+.trust-num { font-variant-numeric: tabular-nums; }
+
+/* ─── Service cards: stagger ─── */
+.services-grid.px-stagger .service-card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.services-grid.px-stagger .service-card:nth-child(1) { transition-delay: 0.00s; }
+.services-grid.px-stagger .service-card:nth-child(2) { transition-delay: 0.09s; }
+.services-grid.px-stagger .service-card:nth-child(3) { transition-delay: 0.18s; }
+.services-grid.px-stagger .service-card:nth-child(4) { transition-delay: 0.27s; }
+.services-grid.px-stagger .service-card:nth-child(5) { transition-delay: 0.36s; }
+.services-grid.px-stagger .service-card:nth-child(6) { transition-delay: 0.45s; }
+.services-grid.px-stagger.px-visible .service-card {
+  opacity: 1; transform: none;
+}
+
+/* ─── Portfolio items: stagger + scale ─── */
+.portfolio-grid.px-stagger .portfolio-item {
+  opacity: 0;
+  transform: translateY(22px) scale(0.97);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.portfolio-grid.px-stagger .portfolio-item:nth-child(1) { transition-delay: 0.00s; }
+.portfolio-grid.px-stagger .portfolio-item:nth-child(2) { transition-delay: 0.10s; }
+.portfolio-grid.px-stagger .portfolio-item:nth-child(3) { transition-delay: 0.20s; }
+.portfolio-grid.px-stagger .portfolio-item:nth-child(4) { transition-delay: 0.30s; }
+.portfolio-grid.px-stagger .portfolio-item:nth-child(5) { transition-delay: 0.40s; }
+.portfolio-grid.px-stagger.px-visible .portfolio-item {
+  opacity: 1; transform: none;
+}
+
+/* ─── Review cards: stagger ─── */
+.reviews-grid.px-stagger .review-card {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.52s ease, transform 0.52s ease;
+}
+.reviews-grid.px-stagger .review-card:nth-child(1) { transition-delay: 0.00s; }
+.reviews-grid.px-stagger .review-card:nth-child(2) { transition-delay: 0.15s; }
+.reviews-grid.px-stagger .review-card:nth-child(3) { transition-delay: 0.30s; }
+.reviews-grid.px-stagger.px-visible .review-card {
+  opacity: 1; transform: none;
+}
+
+/* ─── About pillars: slide from left ─── */
+.about-pillars.px-stagger .pillar {
+  opacity: 0;
+  transform: translateX(-18px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.about-pillars.px-stagger .pillar:nth-child(1) { transition-delay: 0.00s; }
+.about-pillars.px-stagger .pillar:nth-child(2) { transition-delay: 0.10s; }
+.about-pillars.px-stagger .pillar:nth-child(3) { transition-delay: 0.20s; }
+.about-pillars.px-stagger .pillar:nth-child(4) { transition-delay: 0.30s; }
+.about-pillars.px-stagger.px-visible .pillar {
+  opacity: 1; transform: none;
+}
+
+/* ─── About images: scale entrance ─── */
+@keyframes px-img-enter {
+  from { opacity: 0; transform: scale(1.05) translateY(12px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+.about-img-wrap.px-stagger .about-img-main,
+.about-img-wrap.px-stagger .about-img-accent {
+  opacity: 0;
+}
+.about-img-wrap.px-stagger.px-visible .about-img-main {
+  animation: px-img-enter 0.95s cubic-bezier(0.16,1,0.3,1) both;
+}
+.about-img-wrap.px-stagger.px-visible .about-img-accent {
+  animation: px-img-enter 0.95s 0.22s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* ─── Services page: sb-block reveal ─── */
+.sb-block {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1),
+              transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.sb-block.px-in { opacity: 1; transform: none; }
+
+/* ─── Portfolio page: pf-item reveal ─── */
+.pf-item {
+  opacity: 0;
+  transform: translateY(22px) scale(0.97);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.pf-item.px-in { opacity: 1; transform: none; }
+
+/* ─── Portfolio page: before/after cards ─── */
+.ba-card {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.ba-card.px-in { opacity: 1; transform: none; }
+
+/* ─── Contact page: form card + info ─── */
+.cf-card {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.cf-card.px-in { opacity: 1; transform: none; }
+
+.cf-info {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s 0.12s ease, transform 0.65s 0.12s ease;
+}
+.cf-info.px-in { opacity: 1; transform: none; }
+
+/* ─── Filter buttons: fade in ─── */
+.portfolio-filters,
+.pf-filters {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.portfolio-filters.px-in,
+.pf-filters.px-in { opacity: 1; transform: none; }
+
+/* ─── Section headings: subtle typewriter underline on gold span ─── */
+.section-heading span {
+  position: relative;
+  display: inline;
+}
+.section-heading span::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 2px;
+  background: currentColor;
+  opacity: 0.4;
+  transition: width 0.8s 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.section-heading.px-heading-in span::after { width: 100%; }
+
+/* ─── CTA section: animated watermark ─── */
+#cta::before {
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+#cta.px-in-view::before {
+  opacity: 0.08 !important;
+  animation: px-marquee 18s linear infinite;
+}
+@keyframes px-marquee {
+  0%   { transform: translateY(-50%) translateX(0); }
+  100% { transform: translateY(-50%) translateX(-8%); }
+}
+
+/* ─── Pillar icon: subtle pulse ─── */
+.pillar-icon {
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+.pillar:hover .pillar-icon {
+  transform: scale(1.12);
+  background: rgba(201,167,75,0.2);
+  box-shadow: 0 0 20px rgba(201,167,75,0.2);
+}
+
+/* ─── Footer links: premium arrow slide ─── */
+.footer-links a {
+  transition: color 0.25s ease, padding-left 0.25s ease, letter-spacing 0.25s ease;
+}
+.footer-links a:hover {
+  letter-spacing: 0.3px;
+}
+
+/* ─── Trust item: gold number glow on hover ─── */
+.trust-item:hover .trust-num {
+  color: #0c0700;
+  text-shadow: 0 0 20px rgba(26,13,0,0.3);
+}
+
+/* ─── Review card: gold glow border ─── */
+.review-card {
+  transition: border-color 0.3s ease, transform 0.3s ease,
+              box-shadow 0.3s ease !important;
+}
+.review-card:hover {
+  box-shadow: 0 12px 48px rgba(0,0,0,0.35),
+              0 0 0 1px rgba(201,167,75,0.25) !important;
+}
+
+/* ─── Service card: gold shimmer border on hover ─── */
+.service-card::after {
+  content: '';
+  position: absolute; inset: 0;
+  border: 1.5px solid rgba(201,167,75,0);
+  border-radius: 0;
+  pointer-events: none;
+  transition: border-color 0.35s ease;
+  z-index: 3;
+}
+.service-card:hover::after {
+  border-color: rgba(201,167,75,0.5);
+}
+
+/* ════════════════════════════════════════════════════════════
+   FRONTEND-DESIGN SKILL — Editorial Luxury Craft layer
+   ════════════════════════════════════════════════════════════ */
+
+/* ─── Grain texture overlay on dark sections ─── */
+.px-grain::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23g)' opacity='0.25'/%3E%3C/svg%3E");
+  opacity: 0.09;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: overlay;
+}
+
+/* ─── Large architectural section numbers ─── */
+.px-has-num {
+  position: relative;
+}
+.px-has-num::before {
+  content: attr(data-num);
+  position: absolute;
+  top: 12px; right: 24px;
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(80px, 12vw, 180px);
+  font-weight: 700; line-height: 1;
+  color: rgba(201, 167, 75, 0.055);
+  letter-spacing: -4px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+/* Dark sections: slightly brighter number */
+#about.px-has-num::before,
+#testimonials.px-has-num::before {
+  color: rgba(201, 167, 75, 0.07);
+}
+
+/* ─── Service card: corner bracket top-left ─── */
+.service-card::before {
+  content: '';
+  position: absolute; top: 14px; left: 14px;
+  width: 18px; height: 18px;
+  border-top: 1.5px solid rgba(201,167,75,0.7);
+  border-left: 1.5px solid rgba(201,167,75,0.7);
+  z-index: 4; pointer-events: none;
+  opacity: 0;
+  transform: translate(-5px, -5px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.service-card:hover::before {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* ─── Portfolio item: corner bracket ─── */
+.portfolio-item::before {
+  content: '';
+  position: absolute; bottom: 14px; right: 14px;
+  width: 18px; height: 18px;
+  border-bottom: 1.5px solid rgba(201,167,75,0.7);
+  border-right: 1.5px solid rgba(201,167,75,0.7);
+  z-index: 4; pointer-events: none;
+  opacity: 0;
+  transform: translate(5px, 5px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.portfolio-item:hover::before {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* ─── Playfair italic accent on review quotes ─── */
+.review-quote {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+}
+.review-card.featured .review-quote {
+  font-size: 17px;
+}
+
+/* ─── Hero: cinematic depth gradient ─── */
+.hero-overlay {
+  background: linear-gradient(
+    108deg,
+    var(--dark, #0c0700) 38%,
+    rgba(12,7,0,0.55) 72%,
+    rgba(12,7,0,0.1) 100%
+  ) !important;
+}
+/* Gold atmospheric glow bottom-left */
+#hero::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -80px;
+  width: 520px; height: 520px;
+  background: radial-gradient(ellipse, rgba(201,167,75,0.09) 0%, transparent 70%);
+  pointer-events: none; z-index: 1;
+}
+
+/* ─── About section: gold vertical accent line ─── */
+.about-content {
+  position: relative;
+}
+.about-content::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -32px;
+  width: 2px; height: 0%;
+  background: linear-gradient(to bottom, var(--gold, #C9A74B), transparent);
+  transition: height 1.2s cubic-bezier(0.16,1,0.3,1);
+}
+.about-content.px-line-in::before {
+  height: 100%;
+}
+
+/* ─── Trust bar: giant gold number on hover ─── */
+.trust-item {
+  position: relative; overflow: hidden;
+}
+.trust-item::before {
+  content: attr(data-big);
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Oswald', sans-serif;
+  font-size: 72px; font-weight: 700;
+  color: rgba(26,13,0,0.04);
+  pointer-events: none; user-select: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* ─── Section heading: Playfair serif em tag ─── */
+.px-serif {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+}
+
+/* ─── Footer: subtle top gold gradient line ─── */
+#footer {
+  border-top: 1px solid rgba(201,167,75,0.15);
+  position: relative;
+}
+#footer::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 0%; height: 1px;
+  background: linear-gradient(90deg, var(--gold, #C9A74B), transparent);
+  transition: width 1.4s cubic-bezier(0.16,1,0.3,1);
+}
+#footer.px-footer-in::before {
+  width: 45%;
+}
+
+/* ─── CTA: angled decorative element ─── */
+#cta {
+  overflow: hidden;
+}
+#cta::after {
+  content: '';
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 480px; height: 480px;
+  border: 1px solid rgba(26,13,0,0.08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ─── Responsive: hide section numbers on mobile ─── */
+@media (max-width: 768px) {
+  .px-has-num::before { display: none; }
+  .about-content::before { display: none; }
+}
